@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract StudentDB {
+    struct student{
+        string name;
+        uint256 rollno;
+        string class;
+    }
+
+    student[] private students;
+
+    function addStudent(string memory name, uint256 rollno, string memory class) public {
+        students.push(student(name, rollno, class));
+    }
+
+    function getstudentbyid(uint id) public view returns (string memory, uint256, string memory){
+        require(id <= students.length, "student does not exist");
+        return (students[id].name, students[id].rollno, students[id].class);
+    }
+
+    function gettotal() public view returns (uint256) {
+        return students.length;
+    }
+}
